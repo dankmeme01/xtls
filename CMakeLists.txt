@@ -54,7 +54,7 @@ if (XTLS_ENABLE_MBEDTLS)
     if (NOT TARGET MbedTLS::mbedtls)
         # include mbedtls as subproject
         CPMAddPackage(
-            URI "gh:Mbed-TLS/mbedtls@4.0.0"
+            URI "gh:Mbed-TLS/mbedtls@4.3.0"
             OPTIONS
                 "USE_SHARED_MBEDTLS_LIBRARY OFF"
                 "USE_STATIC_MBEDTLS_LIBRARY ON"
@@ -71,7 +71,7 @@ endif()
 
 # Link required dependencies (Result)
 if (NOT TARGET GeodeResult)
-    CPMAddPackage("gh:geode-sdk/result@1.4.1")
+    CPMAddPackage("gh:geode-sdk/result@1.5.0")
 endif()
 target_link_libraries(xtls PUBLIC GeodeResult)
 
@@ -85,7 +85,7 @@ if (XTLS_ENABLE_SOCKET)
 endif()
 if (XTLS_ENABLE_ARC_SOCKET)
     if (NOT TARGET arc)
-        CPMAddPackage("gh:dankmeme01/arc@1.5.4")
+        CPMAddPackage("gh:dankmeme01/arc@1.6.6")
     endif()
     target_link_libraries(xtls PUBLIC arc)
     target_compile_definitions(xtls PUBLIC XTLS_ENABLE_ARC_SOCKET)
