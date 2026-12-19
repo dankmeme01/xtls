@@ -52,23 +52,7 @@ endif()
 if (XTLS_ENABLE_MBEDTLS)
     message(STATUS "xtls: Enabling mbedTLS backend")
     if (NOT TARGET MbedTLS::mbedtls)
-        # workaround for mbedtls trying to use msvc options on clang
-        if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-            set(CUSTOM_SIMULATE_ID "Clang")
-        else()
-            set(CUSTOM_SIMULATE_ID "${CMAKE_CXX_SIMULATE_ID}")
-        endif()
-
-        # include mbedtls as subproject
-        CPMAddPackage(
-            URI "gh:Mbed-TLS/mbedtls@4.3.0"
-            OPTIONS
-                "USE_SHARED_MBEDTLS_LIBRARY OFF"
-                "USE_STATIC_MBEDTLS_LIBRARY ON"
-                "ENABLE_PROGRAMS OFF"
-                "ENABLE_TESTING OFF"
-                "CMAKE_C_SIMULATE_ID ${CUSTOM_SIMULATE_ID}"
-        )
+        include(cmake/download_mbedtls.cmake)
     endif()
 
     target_include_directories(xtls PUBLIC ${MBEDTLS_INCLUDE_DIR})
